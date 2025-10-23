@@ -83,12 +83,12 @@ export default function Navbar() {
             >
               Industries
             </Link>
-            <Link
+            {/* <Link
               href="/services"
               className="text-white font-neueMontreal tracking-wide text-lg hover:text-primary transition duration-300 focus:outline-none focus-visible:underline"
             >
               Services
-            </Link>
+            </Link> */}
             <Link
               href="/machines"
               className="text-white font-neueMontreal tracking-wide text-lg hover:text-primary transition duration-300 focus:outline-none focus-visible:underline"
@@ -107,7 +107,7 @@ export default function Navbar() {
             >
               Marketplace
             </Link>
-            <Link 
+            <Link
               href="/resources"
               className="text-white font-neueMontreal tracking-wide text-lg hover:text-primary transition duration-300 focus:outline-none focus-visible:underline"
             >

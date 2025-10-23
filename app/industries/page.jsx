@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import { Rocket, Factory, Shapes, Wrench, Box, Users, CheckCircle2 } from 'lucide-react'
+
 export default function IndustriesPage() {
   const industries = [
     {
@@ -147,7 +150,7 @@ export default function IndustriesPage() {
   ]
 
   const Section = ({ industry }) => (
-    <section className="relative py-24 md:py-32">
+    <section id={industry.key} className="relative py-24 md:py-32">
       {/* Cinematic background */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <video className="w-full h-full object-cover" autoPlay muted loop playsInline poster={industry.video.poster}>
@@ -205,7 +208,21 @@ export default function IndustriesPage() {
         <div className="bg-gradient-to-tr from-red-500/10 via-transparent to-red-500/20 border border-red-500/20 rounded-2xl p-6 md:p-8 backdrop-blur">
           <h4 className="text-xl md:text-2xl font-['dena'] mb-2">{industry.caseStudy.title}</h4>
           <p className="text-gray-200 font-['scrib'] mb-4 max-w-3xl">{industry.caseStudy.text}</p>
-          <a href="#" className="inline-block bg-primary hover:bg-secondary font-['test'] text-white px-5 py-2 rounded-md transition-colors">Read Case Study</a>
+          {/* map industry keys to case-study ids in resources */}
+          {(() => {
+            const map = {
+              aerospace: 'lightweight-fixture',
+              medical: 'medical-drill-guide',
+              defence: 'drone-bracket',
+              automotive: 'spare-part-on-demand',
+              oilgas: 'conformal-cooling-insert',
+              space: 'lightweight-fixture',
+            }
+            const csId = map[industry.key] || 'lightweight-fixture'
+            return (
+              <Link href={`/case-studies/${csId}`} className="inline-block bg-primary hover:bg-secondary font-['test'] text-white px-5 py-2 rounded-md transition-colors">Read Case Study</Link>
+            )
+          })()}
         </div>
       </div>
     </section>
@@ -231,6 +248,140 @@ export default function IndustriesPage() {
       {industries.map(ind => (
         <Section key={ind.key} industry={ind} />
       ))}
+
+      {/* Services mini-hero */}
+      <section className="relative pt-16 pb-8">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl md:text-5xl font-['dena'] mb-4">Our Services</h2>
+          <p className="text-lg md:text-xl text-red-50/90 max-w-3xl">From idea to production: DFAM, prototyping, manufacturing, and delivery—seamlessly connected.</p>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="relative py-12 md:py-20">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-[#1a0f0f]/30 to-[#0f0b0b]/70" />
+          <div className="absolute -inset-48 bg-[radial-gradient(900px_circle_at_80%_0%,rgba(185,28,28,0.22),transparent_60%)]" />
+        </div>
+        <div className="container  mx-auto px-6 relative z-10">
+          {/* Services list (copied from app/services/page.jsx) */}
+          {(() => {
+            const services = [
+              {
+                key: 'rapid-prototyping',
+                title: 'Rapid Prototyping',
+                intro: 'Validate concepts fast using high-detail resins and engineering polymers.',
+                desc: 'Compress weeks into days with fit–feel–function iterations. Align stakeholders early, reduce risk before tooling, and accelerate design confidence.',
+                features: [
+                  'High-detail resin and engineering polymers',
+                  'Functional testing and quick iteration loops',
+                  'Design refinements before production tooling',
+                ],
+                primaryHref: '/submit',
+                secondaryHref: '/contact',
+                Icon: Rocket,
+              },
+              {
+                key: 'contract-manufacturing',
+                title: 'Contract Manufacturing',
+                intro: 'Production-grade parts with documentation, consistency, and repeatability at scale.',
+                desc: 'From pilot runs to steady production: qualified parameters, traceability, and dimensional reports so every shipment meets spec—program after program.',
+                features: [
+                  'Process documentation and material traceability',
+                  'Dimensional reports and QA sign-offs',
+                  'Stable, repeatable production at scale',
+                ],
+                primaryHref: '/submit',
+                secondaryHref: '/contact',
+                Icon: Factory,
+              },
+              {
+                key: 'dfam-design',
+                title: 'DFAM & Product Design',
+                intro: 'Optimize for additive: lattices, topology, part consolidation for lighter products.',
+                desc: 'Co-engineer lighter, stronger parts. Reduce assemblies and unlock internal features that machining can’t reach—while ensuring manufacturability.',
+                features: [
+                  'Lattice infill and topology optimization',
+                  'Part consolidation and BOM reduction',
+                  'DFAM reviews and manufacturability checks',
+                ],
+                primaryHref: '/contact',
+                secondaryHref: '/contact',
+                Icon: Shapes,
+              },
+              {
+                key: 'reverse-engineering',
+                title: 'Reverse Engineering',
+                intro: 'Scan and reconstruct parts to create production-ready parametric CAD.',
+                desc: 'Capture geometry, rebuild parametric models, and define tolerances so legacy spares can be produced reliably on demand.',
+                features: [
+                  '3D scanning and mesh processing',
+                  'Parametric CAD reconstruction',
+                  'Tolerance definition for production',
+                ],
+                primaryHref: '/contact',
+                secondaryHref: '/contact',
+                Icon: Wrench,
+              },
+              {
+                key: 'part-production',
+                title: 'Part Production',
+                intro: 'Reliable batch and continuous production using SLS, FDM, and metal AM with QA.',
+                desc: 'Qualified parameters, controlled post-processing, and inspection so every part meets performance and regulatory requirements.',
+                features: [
+                  'SLS, FDM, and metal AM capabilities',
+                  'Post-processing and finishing controls',
+                  'Incoming/outgoing inspection protocols',
+                ],
+                primaryHref: '/submit',
+                secondaryHref: '/contact',
+                Icon: Box,
+              },
+              {
+                key: 'designer-marketplace',
+                title: 'Designer Marketplace',
+                intro: 'Explore, upload, and sell printable designs; source ready-to-manufacture files.',
+                desc: 'A curated catalog of printable components. Go from digital inventory to on‑demand production with a click.',
+                features: [
+                  'Curated, production-ready designs',
+                  'Sell or source high-quality parts',
+                  'Seamless quote-to-production flow',
+                ],
+                primaryHref: '/marketplace',
+                secondaryHref: '/contact',
+                Icon: Users,
+              },
+            ]
+
+            return (
+              <div className="grid grid-cols-1  md:grid-cols-3 gap-10">
+                {services.map((svc) => (
+                  <div key={svc.key} className="bg-white/5 relative backdrop-blur-xl border border-red-500/20 rounded-2xl shadow-2xl p-8 hover:bg-white/10 hover:border-red-500/40 transition">
+                    <div className="w-16 h-16 bg-white/10 border border-red-500/30 rounded-full p-4 shadow-lg flex items-center justify-center mb-6">
+                      <svc.Icon className="w-7 h-7 text-red-300" />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-['dena'] mb-3">{svc.title}</h3>
+                    <p className="font-['scrib']  text-red-50/90 mb-4">{svc.intro}</p>
+                    <p className="font-['scrib'] text-gray-300 mb-5">{svc.desc}</p>
+                    <ul className="space-y-2 mb-6">
+                      {svc.features.map((f, i) => (
+                        <li key={i} className="flex items-start gap-2 text-gray-200">
+                          <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5" />
+                          <span className="font-['scrib'] text-sm">{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-3">
+                      <Link href={svc.primaryHref} className="bg-primary hover:bg-secondary text-white font-['me'] text-[0.9vw]  px-6 py-3 rounded-md transition">Upload a Part</Link>
+                      <Link href={svc.secondaryHref} className="bg-white/10 hover:bg-white/20 text-white font-['me'] text-[0.9vw]  px-6 py-3 rounded-md transition">Start a Project</Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+          })()}
+        </div>
+      </section>
 
       {/* Outro CTA */}
       <section className="relative py-24 md:py-32">

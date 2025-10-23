@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { Search, FileText, BookOpen, Video, Download, ArrowRight, Play, Book, FileCheck, Bookmark, ExternalLink } from 'lucide-react'
+import caseStudies from './resources'
 
 export default function ResourcesPage() {
   // State for active resource type tab
@@ -33,13 +34,7 @@ export default function ResourcesPage() {
     { id: 6, title: 'Industrial Applications Guide', category: 'applications', icon: <FileText className="w-10 h-10 text-primary" /> },
   ]
   
-  // Sample case study data
-  const caseStudies = [
-    { id: 1, title: 'Aerospace: Lightweight Bracket Redesign', industry: 'Aerospace', description: 'How we helped reduce component weight by 40% while maintaining structural integrity for a major aircraft manufacturer.' },
-    { id: 2, title: 'Medical: Custom Surgical Guides', industry: 'Medical', description: 'Patient-specific surgical guides printed on-demand for a leading orthopedic hospital, improving surgical outcomes.' },
-    { id: 3, title: 'Automotive: Rapid Tooling for Production', industry: 'Automotive', description: 'Reducing lead times from 12 weeks to 10 days for production tooling at a major automotive supplier.' },
-    { id: 4, title: 'Consumer Electronics: Design Iteration', industry: 'Consumer', description: 'Accelerating product development cycles by 60% for a consumer electronics company using rapid prototyping.' },
-  ]
+  // case studies imported from app/resources/resources.jsx
   
   // Sample guides data
   const guides = [

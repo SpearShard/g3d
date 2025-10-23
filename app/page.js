@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link'
 
 export default function Home() {
   const marketplaceImgs = [
@@ -127,46 +128,66 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Industries We Serve */}
+      {/* Industries We Serve - horizontal looping marquee */}
       <section className="py-20">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-5xl font-['test'] mb-2">Industries We Serve</h2>
           <p className="text-gray-400 font-['scrib'] mb-6 ">We support mission-critical programs across regulated and high-performance sectors with material traceability, process documentation, and dimensional reports.</p>
-          <div className="overflow-x-auto">
-            <div className="flex font-['dena'] gap-6 min-w-max py-2">
-              {[
-                { label: 'Aerospace', icon: 'fa-plane' },
-                { label: 'Medical', icon: 'fa-heart-pulse' },
-                { label: 'Defence', icon: 'fa-shield-halved' },
-                { label: 'Automotive', icon: 'fa-car' },
-                { label: 'Electronics', icon: 'fa-microchip' },
-                { label: 'Energy', icon: 'fa-bolt' },
-                { label: 'Industrial', icon: 'fa-gears' },
-              ].map(({ label, icon }) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => setActiveIndustry(label)}
-                  className={`shrink-0 flex flex-col items-center rounded-xl px-6 py-6 border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${activeIndustry === label ? 'bg-white/10 border-primary' : 'bg-dark-100/40 border-gray-800 hover:bg-white/5'}`}
-                  aria-pressed={activeIndustry === label}
-                >
-                  <div className="text-3xl mb-3"><i className={`fa-solid ${icon}`} /></div>
-                  <span className="text-gray-200">{label}</span>
-                </button>
+
+          {/* marquee wrapper */}
+          <div className="relative overflow-hidden">
+            <style>{`
+              @keyframes marquee-horizontal {
+                0% { transform: translateX(0%); }
+                100% { transform: translateX(-50%); }
+              }
+            `}</style>
+
+            {/* track container (duplicated content for seamless loop) */}
+            <div className="flex w-[200%] animate-[marquee-horizontal_30s_linear_infinite]">
+              {[0,1].map((rep) => (
+                <div key={rep} className="flex items-center gap-20 min-w-max py-2 px-6">
+                  {[
+                    { label: 'Aerospace', icon: 'fa-plane' },
+                    { label: 'Medical', icon: 'fa-heart-pulse' },
+                    { label: 'Defence', svg: (
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" className="w-7 h-7 text-gray-200">
+                          <path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3z" fill="currentColor" />
+                        </svg>
+                      ) },
+                    { label: 'Automotive', icon: 'fa-car' },
+                    { label: 'Electronics', icon: 'fa-microchip' },
+                    { label: 'Energy', icon: 'fa-bolt' },
+                    { label: 'Industrial', icon: 'fa-gears' },
+                  ].map(({ label, icon, svg }) => (
+                    <Link
+                      key={`${rep}-${label}`}
+                      href={`/industries#${label.toLowerCase().replace(/\s+/g, '-')}`}
+                      onClick={() => setActiveIndustry(label)}
+                      className={`shrink-0 flex flex-col items-center rounded-xl px-8 py-6 mx-2 border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${activeIndustry === label ? 'bg-white/10 border-primary' : 'bg-dark-100/40 border-gray-800 hover:bg-white/5'}`}
+                    >
+                      <div className="text-3xl mb-3">{svg ? svg : <i className={`fa-solid ${icon}`} />}</div>
+                      <span className="text-gray-200">{label}</span>
+                    </Link>
+                  ))}
+                </div>
               ))}
             </div>
-            {activeIndustry && (
-              <div className="mt-6 bg-white/5 border border-red-500/20 rounded-xl p-5 md:p-6 backdrop-blur animate-fadeIn">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-['dena'] mb-2">{activeIndustry}</h3>
-                    <p className="text-gray-300 font-['scrib'] max-w-3xl">{industriesInfo[activeIndustry]?.blurb}</p>
-                  </div>
-                  <a href="/industries" className="self-start bg-primary hover:bg-secondary text-white font-monumentExtended px-4 py-2 rounded-md transition">Learn More</a>
-                </div>
-              </div>
-            )}
+
+            {/* no controls - continuous loop */}
           </div>
+
+          {activeIndustry && (
+            <div className="mt-6 bg-white/5 border border-red-500/20 rounded-xl p-5 md:p-6 backdrop-blur animate-fadeIn">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-xl md:text-2xl font-['dena'] mb-2">{activeIndustry}</h3>
+                  <p className="text-gray-300 font-['scrib'] max-w-3xl">{industriesInfo[activeIndustry]?.blurb}</p>
+                </div>
+                <a href="/industries" className="self-start bg-primary hover:bg-secondary text-white font-monumentExtended px-4 py-2 rounded-md transition">Learn More</a>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

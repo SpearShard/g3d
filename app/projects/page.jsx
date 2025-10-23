@@ -153,7 +153,7 @@ export default function Projects() {
                       <li>$2.4M annual savings</li>
                     </ul>
                   </div>
-                  <button className="bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-xl transition duration-300 font-['MonumentExtended']">Read Case Study</button>
+                  <Link href="/case-studies/lightweight-fixture" className="bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-xl transition duration-300 font-['MonumentExtended']">Read Case Study</Link>
                 </div>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function Projects() {
                       <li>510(k) FDA approval on first submission</li>
                     </ul>
                   </div>
-                  <button className="bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-xl transition duration-300 font-['MonumentExtended']">Read Case Study</button>
+                  <Link href="/case-studies/medical-drill-guide" className="bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-xl transition duration-300 font-['MonumentExtended']">Read Case Study</Link>
                 </div>
               </div>
             </div>
